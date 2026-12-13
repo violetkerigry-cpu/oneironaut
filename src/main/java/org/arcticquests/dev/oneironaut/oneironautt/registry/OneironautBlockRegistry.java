@@ -112,7 +112,7 @@ public final class OneironautBlockRegistry {
 
     // Donor: HexBlocks.SLATE_BLOCK
     public static final DeferredHolder<Block, SentinelTrapImpetus> SENTINEL_TRAP =
-            BLOCKS.register("sentinel_trap", () -> new SentinelTrapImpetus(HexBlocks.SLATE_BLOCK.properties().destroyTime(2f)));
+            BLOCKS.register("sentinel_trap", () -> new SentinelTrapImpetus(HexBlocks.SLATE_BLOCK.get().properties().destroyTime(2f)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SentinelTrapImpetusEntity>> SENTINEL_TRAP_IMPETUS_ENTITY =
             BLOCK_ENTITIES.register("sentinel_trap_entity", () ->
@@ -120,7 +120,7 @@ public final class OneironautBlockRegistry {
 
     // Donor: HexBlocks.SLATE_BLOCK
     public static final DeferredHolder<Block, SentinelSensor> SENTINEL_SENSOR =
-            BLOCKS.register("sentinel_sensor", () -> new SentinelSensor(HexBlocks.SLATE_BLOCK.properties()));
+            BLOCKS.register("sentinel_sensor", () -> new SentinelSensor(HexBlocks.SLATE_BLOCK.get().properties()));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SentinelSensorEntity>> SENTINEL_SENSOR_ENTITY =
             BLOCK_ENTITIES.register("sentinel_sensor_entity", () ->
@@ -170,7 +170,7 @@ public final class OneironautBlockRegistry {
     // Donor: HexBlocks.SLATE_BLOCK
     public static final DeferredHolder<Block, WispBattery> WISP_BATTERY =
             BLOCKS.register("wisp_battery", () ->
-                    new WispBattery(HexBlocks.SLATE_BLOCK.properties()
+                    new WispBattery(HexBlocks.SLATE_BLOCK.get().properties()
                             .lightLevel(createLightLevelFromBoolBlockState(WispBattery.REDSTONE_POWERED, 15))));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WispBatteryEntity>> WISP_BATTERY_ENTITY =
@@ -180,7 +180,7 @@ public final class OneironautBlockRegistry {
     // Donor: HexBlocks.SLATE_BLOCK
     public static final DeferredHolder<Block, WispBatteryFake> WISP_BATTERY_DECORATIVE =
             BLOCKS.register("decorative_wisp_battery", () ->
-                    new WispBatteryFake(HexBlocks.SLATE_BLOCK.properties()
+                    new WispBatteryFake(HexBlocks.SLATE_BLOCK.get().properties()
                             .lightLevel(createLightLevelFromBoolBlockState(WispBatteryFake.REDSTONE_POWERED, 15))));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WispBatteryEntityFake>> WISP_BATTERY_ENTITY_DECORATIVE =
@@ -198,7 +198,7 @@ public final class OneironautBlockRegistry {
     // Donor: HexBlocks.SLATE_BLOCK
     public static final DeferredHolder<Block, HoverElevatorBlock> HOVER_ELEVATOR =
             BLOCKS.register("hover_elevator", () ->
-                    new HoverElevatorBlock(HexBlocks.SLATE_BLOCK.properties()
+                    new HoverElevatorBlock(HexBlocks.SLATE_BLOCK.get().properties()
                             .lightLevel(createLightLevelFromBoolBlockState(HoverElevatorBlock.POWERED, 15))));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HoverElevatorBlockEntity>> HOVER_ELEVATOR_ENTITY =
@@ -246,7 +246,7 @@ public final class OneironautBlockRegistry {
 
     // Donor: HexBlocks.SLATE_BLOCK
     public static final DeferredHolder<Block, SlipwaySuppressorBlock> SLIPWAY_SUPPRESSOR =
-            BLOCKS.register("slipwaysuppressor", () -> new SlipwaySuppressorBlock(HexBlocks.SLATE_BLOCK.properties()));
+            BLOCKS.register("slipwaysuppressor", () -> new SlipwaySuppressorBlock(HexBlocks.SLATE_BLOCK.get().properties()));
 
     // Donor: Blocks.SWEET_BERRY_BUSH
     public static final DeferredHolder<Block, RenderBerryBushBlock> RENDER_BUSH =
@@ -255,7 +255,7 @@ public final class OneironautBlockRegistry {
     // Donor: HexBlocks.SLATE_BLOCK
     public static final DeferredHolder<Block, ExtradimensionalBoundaryLocus> EXTRADIM_LOCUS =
             BLOCKS.register("extradimensional_border", () ->
-                    new ExtradimensionalBoundaryLocus(HexBlocks.SLATE_BLOCK.properties()
+                    new ExtradimensionalBoundaryLocus(HexBlocks.SLATE_BLOCK.get().properties()
                             .lightLevel(createLightLevelFromBoolBlockState(BlockCircleComponent.ENERGIZED, 14))));
 
     // Donor: Blocks.BEDROCK
@@ -265,7 +265,7 @@ public final class OneironautBlockRegistry {
 
     // Donor: HexBlocks.SLATE_BLOCK
     public static final Supplier<BlockBehaviour.Properties> CONCEPT_MODIFIER_SETTINGS =
-            () -> HexBlocks.SLATE_BLOCK.properties().lightLevel(state -> 15);
+            () -> HexBlocks.SLATE_BLOCK.get().properties().lightLevel(state -> 15);
 
     private static final Function<CompoundTag, Double> ATTRIBUTE_CONCEPT_CALCULATOR = (nbt) -> {
         double potency = nbt.getDouble("potency");

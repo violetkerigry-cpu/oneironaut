@@ -31,8 +31,8 @@ public class WispBatteryEntityFake extends BlockEntity {
     public static int[] getColors(RandomSource random) {
         ArrayList<Integer> colors = new ArrayList<>();
         for (int i = 0; i < 32; i++) {
-            for (ItemDyePigment color : HexItems.DYE_PIGMENTS.values()) {
-                colors.add(FunUtilsKt.nextColour((new FrozenPigment(new ItemStack(color), Util.NIL_UUID)), random));
+            for (var color : HexItems.DYE_PIGMENTS.values()) {
+                colors.add(FunUtilsKt.nextColour((new FrozenPigment(new ItemStack(color.get()), Util.NIL_UUID)), random));
             }
         }
         return CollectionsKt.toIntArray(colors);
@@ -60,7 +60,7 @@ public class WispBatteryEntityFake extends BlockEntity {
                     WanderingWisp wisp = new WanderingWisp(world, Vec3.upFromBottomCenterOf(pos, 1));
                     wisp.setPigment(new FrozenPigment(
                             new ItemStack(CollectionsKt.elementAt(HexItems.DYE_PIGMENTS.values(),
-                                    world.random.nextInt(HexItems.DYE_PIGMENTS.size()))),
+                                    world.random.nextInt(HexItems.DYE_PIGMENTS.size())).get()),
                             Util.NIL_UUID
                     ));
                     Optional.ofNullable(wisp.getCapability(WispDecorativeCapability.INSTANCE)).ifPresent(c -> c.setValue(true));

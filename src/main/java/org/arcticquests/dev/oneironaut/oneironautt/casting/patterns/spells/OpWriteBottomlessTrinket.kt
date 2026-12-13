@@ -32,9 +32,9 @@ class OpWriteBottomlessTrinket  : SpellAction {
             throw MishapBadOffhandItem(handStack, Component.nullToEmpty("bad_item.offhand"))
         }
 
-        val trueName = MishapOthersName.getTrueNameFromArgs(env.world,patterns, env.caster)
+        val trueName = MishapOthersName.getTrueNameMishapFromArgs(env.world, patterns, env.castingEntity as? ServerPlayer)
         if (trueName != null)
-            throw MishapOthersName(trueName)
+            throw trueName
 
         return SpellAction.Result(Spell(patterns, handStack), MediaConstants.CRYSTAL_UNIT * 10, listOf(ParticleSpray.burst(env.mishapSprayPos(), 0.5)))
     }

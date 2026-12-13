@@ -15,7 +15,7 @@ class OpSpecificDim(val dim : ResourceLocation, val great : Boolean, val config 
     override val mediaCost = MediaConstants.DUST_UNIT / 10
     override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
         if (!config.get()){
-            throw MishapDisallowedSpell()
+            throw MishapDisallowedSpell("disallowed", null)
         }
         return listOf(DimIota(dim.toString()))
     }

@@ -13,9 +13,9 @@ import at.petrak.hexcasting.api.casting.iota.ListIota
 import at.petrak.hexcasting.api.casting.mishaps.MishapBadCaster
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
 import at.petrak.hexcasting.api.casting.mishaps.MishapNotEnoughArgs
-import at.petrak.hexcasting.api.utils.getList
+import at.petrak.hexcasting.api.utils.TreeList
 import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
-import net.minecraft.nbt.Tag
+import net.minecraft.server.level.ServerPlayer
 import org.arcticquests.dev.oneironaut.oneironautt.block.ExtradimensionalBoundaryLocus
 import org.arcticquests.dev.oneironaut.oneironautt.casting.environments.ExtradimensionalCastEnv
 import org.arcticquests.dev.oneironaut.oneironautt.casting.environments.ExtradimensionalCircleCastEnv
@@ -37,13 +37,13 @@ class OpEvalExtradimensional : Action {
         } else if (dimension.toWorld(server) == env.world){
             throw MishapInvalidIota.ofType(dimension, 1, "oneironaut:differentimprint")
         }
-        val copiedImage = image.copy(stack = stack)
+        val copiedImage = image.copy(stack = TreeList.from(stack))
         if (env is PlayerBasedCastEnv){
             var vm : CastingVM? = null
             if (env is ExtradimensionalCastEnv){
                 vm = env.vm
             }
-            val newEnv = ExtradimensionalCastEnv(env.caster, env, dimension.toWorld(server), vm)
+            val newEnv = ExtradimensionalCastEnv(env.castingEntity as ServerPlayer, env, dimension.toWorld(server), vm)
             return execPlayer(newEnv, copiedImage, continuation, toExecute)
         } else {
             val circleEnv = env as CircleCastEnv
@@ -51,7 +51,7 @@ class OpEvalExtradimensional : Action {
             if (circleEnv is ExtradimensionalCircleCastEnv){
                 vm = circleEnv.vm
             }
-            val visitedLoci = ExtradimensionalBoundaryLocus.toPositionSet(image.userData.getList(ExtradimensionalBoundaryLocus.TAG_BOUNDARY_LIST, Tag.TAG_COMPOUND))
+            val visitedLoci = (image.getComponent(ExtradimensionalBoundaryLocus.BOUNDARY_LOCI_COMPONENT) ?: emptyList()).toMutableSet()
             val newEnv = ExtradimensionalCircleCastEnv(env, dimension.toWorld(server), vm, env.circleState(), visitedLoci)
             return execCircle(newEnv, copiedImage, continuation, toExecute)
         }
@@ -69,7 +69,7 @@ class OpEvalExtradimensional : Action {
         if (!executionResult.resolutionType.success){
             throw MishapExtradimensionalFail()
         }
-        return OperationResult(subHarness.image.withUsedOp(), listOf(), continuation, HexEvalSounds.HERMES)
+        return OperationResult(subHarness.image.withUsedOp(), listOf(), continuation, HexEvalSounds.HERMES.get())
     }
 
     fun execCircle(env: ExtradimensionalCircleCastEnv, image: CastingImage, continuation: SpellContinuation, instrs: Iota): OperationResult {
@@ -89,7 +89,7 @@ class OpEvalExtradimensional : Action {
         }
 
         //clear visited boundary loci
-        image.userData.remove(ExtradimensionalBoundaryLocus.TAG_BOUNDARY_LIST)
-        return OperationResult(subHarness.image.withUsedOp(), listOf(), continuation, HexEvalSounds.HERMES)
+        val cleanedImage = subHarness.image.copy(components = subHarness.image.components - ExtradimensionalBoundaryLocus.BOUNDARY_LOCI_COMPONENT)
+        return OperationResult(cleanedImage.withUsedOp(), listOf(), continuation, HexEvalSounds.HERMES.get())
     }
 }

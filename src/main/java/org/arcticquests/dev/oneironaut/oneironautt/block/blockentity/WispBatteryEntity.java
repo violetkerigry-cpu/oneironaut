@@ -49,8 +49,8 @@ public class WispBatteryEntity extends BlockEntity implements WorldlyContainer {
     public static int[] getColors(RandomSource random){
         ArrayList<Integer> colors = new ArrayList<>();
         for (int i = 0; i < 32; i++){
-            for (ItemDyePigment color : HexItems.DYE_PIGMENTS.values()){
-                colors.add(FunUtilsKt.nextColour((new FrozenPigment(new ItemStack(color), Util.NIL_UUID)), random));
+            for (var color : HexItems.DYE_PIGMENTS.values()){
+                colors.add(FunUtilsKt.nextColour((new FrozenPigment(new ItemStack(color.get()), Util.NIL_UUID)), random));
             }
         }
         return CollectionsKt.toIntArray(colors);
@@ -76,7 +76,7 @@ public class WispBatteryEntity extends BlockEntity implements WorldlyContainer {
                         WanderingWisp wisp = new WanderingWisp(world, Vec3.upFromBottomCenterOf(pos, 1));
                         wisp.setPigment(new FrozenPigment(
                                 new ItemStack(CollectionsKt.elementAt(HexItems.DYE_PIGMENTS.values(),
-                                        world.random.nextInt(HexItems.DYE_PIGMENTS.size()))),
+                                        world.random.nextInt(HexItems.DYE_PIGMENTS.size())).get()),
                                 Util.NIL_UUID
                         ));
                         world.addFreshEntity(wisp);
@@ -112,7 +112,7 @@ public class WispBatteryEntity extends BlockEntity implements WorldlyContainer {
     }
 
     public void insertMedia(ItemStack stack) {
-        if (getMedia() >= 0 && !stack.isEmpty() && stack.is(HexItems.CREATIVE_UNLOCKER)) {
+        if (getMedia() >= 0 && !stack.isEmpty() && stack.is(HexItems.CREATIVE_UNLOCKER.get())) {
             setInfiniteMedia();
             stack.shrink(1);
         } else {
@@ -128,12 +128,12 @@ public class WispBatteryEntity extends BlockEntity implements WorldlyContainer {
                                                BlockState state, BlockPos pos, Player observer, Level world, Direction hitFace) {
         if (world.getBlockEntity(pos) instanceof WispBatteryEntity battery) {
             if (battery.getMedia() < 0) {
-                lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST), ItemCreativeUnlocker.infiniteMedia(world)));
+                lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST.get()), ItemCreativeUnlocker.infiniteMedia(world)));
             } else {
                 var dustCount = (float) battery.getMedia() / (float) MediaConstants.DUST_UNIT;
                 var dustCmp = Component.translatable("hexcasting.tooltip.media",
                         DUST_AMOUNT.format(dustCount));
-                lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST), dustCmp));
+                lines.add(new Pair<>(new ItemStack(HexItems.AMETHYST_DUST.get()), dustCmp));
             }
         }
     }
@@ -149,7 +149,7 @@ public class WispBatteryEntity extends BlockEntity implements WorldlyContainer {
             return false;
         }
 
-        if (stack.is(HexItems.CREATIVE_UNLOCKER)) {
+        if (stack.is(HexItems.CREATIVE_UNLOCKER.get())) {
             return true;
         }
 

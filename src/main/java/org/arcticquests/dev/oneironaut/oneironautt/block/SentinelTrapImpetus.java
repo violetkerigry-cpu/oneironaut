@@ -58,7 +58,7 @@ public class SentinelTrapImpetus extends BlockAbstractImpetus {
                             tile.setPlayer(player.getGameProfile(), entity.getUUID());
                             level.sendBlockUpdated(pPos, pState, pState, Block.UPDATE_CLIENTS);
 
-                            world.playSound(pPlayer, pPos, HexSounds.IMPETUS_REDSTONE_DING,
+                            world.playSound(pPlayer, pPos, HexSounds.IMPETUS_REDSTONE_DING.value(),
                                     SoundSource.BLOCKS, 1f, 1f);
                         }
                     }

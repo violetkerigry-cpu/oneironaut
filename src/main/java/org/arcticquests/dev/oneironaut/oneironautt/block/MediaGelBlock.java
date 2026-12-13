@@ -56,7 +56,7 @@ public class MediaGelBlock extends HalfTransparentBlock {
     }
 
     private static FrozenPigment getPurpleColorizer() {
-        return new FrozenPigment(HexItems.DYE_PIGMENTS.get(DyeColor.PURPLE).getDefaultInstance(), new UUID(0, 0));
+        return new FrozenPigment(HexItems.DYE_PIGMENTS.get(DyeColor.PURPLE).get().getDefaultInstance(), new UUID(0, 0));
     }
 
     @Override

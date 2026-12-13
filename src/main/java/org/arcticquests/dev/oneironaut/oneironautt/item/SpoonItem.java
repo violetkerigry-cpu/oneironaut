@@ -35,7 +35,7 @@ public class SpoonItem extends ShovelItem {
 
         if (player.isShiftKeyDown()) {
             if (world.isClientSide()) {
-                player.playSound(HexSounds.STAFF_RESET, 1.0F, 1.0F);
+                player.playSound(HexSounds.STAFF_RESET.value(), 1.0F, 1.0F);
             } else if (player instanceof ServerPlayer serverPlayer) {
                 IXplatAbstractions.INSTANCE.clearCastingData(serverPlayer);
                 var packet = new MsgClearSpiralPatternsS2C(player.getUUID());
@@ -48,7 +48,7 @@ public class SpoonItem extends ShovelItem {
             CastingVM vm = IXplatAbstractions.INSTANCE.getStaffcastVM(serverPlayer, hand);
             List<ResolvedPattern> patterns = IXplatAbstractions.INSTANCE.getPatternsSavedInUi(serverPlayer);
 
-            @Nullable CompoundTag ravenmind = vm.getImage().ravenmind().orElse(null);
+            @Nullable at.petrak.hexcasting.api.casting.iota.Iota ravenmind = vm.getImage().getComponent(at.petrak.hexcasting.common.lib.hex.HexImageComponents.RAVENMIND.get());
 
             IXplatAbstractions.INSTANCE.sendPacketToPlayer(serverPlayer,
                     new MsgOpenSpellGuiS2C(hand, patterns, vm.getImage().getStack(), ravenmind, 0));

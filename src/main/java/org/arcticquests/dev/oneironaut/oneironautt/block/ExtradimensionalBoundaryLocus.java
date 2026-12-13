@@ -3,10 +3,12 @@ package org.arcticquests.dev.oneironaut.oneironautt.block;
 import at.petrak.hexcasting.api.block.circle.BlockCircleComponent;
 import at.petrak.hexcasting.api.casting.eval.env.CircleCastEnv;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
+import at.petrak.hexcasting.api.casting.eval.vm.ImageComponentType;
 import at.petrak.hexcasting.api.utils.NBTHelper;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -28,6 +30,7 @@ import java.util.*;
 public class ExtradimensionalBoundaryLocus extends BlockCircleComponent {
 
     public static final String TAG_BOUNDARY_LIST = "oneironaut:corners";
+    public static final ImageComponentType<List<BlockPos>> BOUNDARY_LOCI_COMPONENT = new ImageComponentType<>(BlockPos.CODEC.listOf(), BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list()), false);
 
     public ExtradimensionalBoundaryLocus(Properties settings) {
         super(settings);
@@ -47,11 +50,9 @@ public class ExtradimensionalBoundaryLocus extends BlockCircleComponent {
 
     @Override
     public ControlFlow acceptControlFlow(CastingImage imageIn, CircleCastEnv env, Direction enterDir, BlockPos pos, BlockState bs, ServerLevel world) {
-        CompoundTag nbt = imageIn.getUserData();
-        Set<BlockPos> visited = toPositionSet(nbt.getList(TAG_BOUNDARY_LIST, Tag.TAG_COMPOUND));
+        List<BlockPos> existing = imageIn.getComponent(BOUNDARY_LOCI_COMPONENT);
+        Set<BlockPos> visited = existing != null ? new HashSet<>(existing) : new HashSet<>();
         visited.add(pos);
-        ListTag serialized = toSerializedList(visited);
-        NBTHelper.putList(nbt, TAG_BOUNDARY_LIST, serialized);
 
         List<Pair<BlockPos, Direction>> outputs = new ArrayList<>();
         for (Direction d : Direction.values()) {
@@ -59,7 +60,7 @@ public class ExtradimensionalBoundaryLocus extends BlockCircleComponent {
                 outputs.add(this.exitPositionFromDirection(pos, d));
             }
         }
-        return new ControlFlow.Continue(imageIn, outputs);
+        return new ControlFlow.Continue(imageIn.withComponent(BOUNDARY_LOCI_COMPONENT, new ArrayList<>(visited)), outputs);
     }
 
     @Override

@@ -30,8 +30,8 @@ public class InactiveSlipwayBlock extends Block {
         RandomSource random = RandomSource.create();
         List<Integer> colorList = new ArrayList<>();
         for (int i = 0; i < 32; i++){
-            for(ItemDyePigment pigment : HexItems.DYE_PIGMENTS.values()){
-                FrozenPigment frozen = new FrozenPigment(new ItemStack(pigment), Util.NIL_UUID);
+            for(var pigment : HexItems.DYE_PIGMENTS.values()){
+                FrozenPigment frozen = new FrozenPigment(new ItemStack(pigment.get()), Util.NIL_UUID);
                 colorList.add(ram.talia.hexal.api.FunUtilsKt.nextColour(frozen, random));
             }
         }
@@ -52,7 +52,7 @@ public class InactiveSlipwayBlock extends Block {
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (colors != null){
             Vec3 particleCenter = Vec3.atCenterOf(pos);
-            for(ItemDyePigment pigment : HexItems.DYE_PIGMENTS.values()){
+            for(var pigment : HexItems.DYE_PIGMENTS.values()){
                 int color = colors.get(random.nextInt(colors.size()));
                 Vec3 particlePoint = new Vec3(
                         (particleCenter.x + 0.35 * random.nextGaussian()),

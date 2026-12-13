@@ -5,6 +5,7 @@ import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.mishaps.MishapOthersName
 import at.petrak.hexcasting.api.misc.MediaConstants
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity
 import org.arcticquests.dev.oneironaut.oneironautt.casting.idea.IdeaEntry
 import org.arcticquests.dev.oneironaut.oneironautt.casting.idea.IdeaInscriptionManager
@@ -15,9 +16,9 @@ class OpStoreIota : ConstMediaAction {
     override val mediaCost = MediaConstants.DUST_UNIT / 4
     override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
         val iotaToWrite = args[1]
-        val truename = MishapOthersName.getTrueNameFromDatum(env.world,iotaToWrite, env.caster)
+        val truename = MishapOthersName.getTrueNameMishapFromDatum(env.world, iotaToWrite, env.castingEntity as? ServerPlayer)
         if (truename != null){
-            throw MishapOthersName(truename)
+            throw truename
         }
         val ideaState = IdeaInscriptionManager.getServerState(env.world.server)
         val keyIota = args.getIdeaKey(0, argc, env)

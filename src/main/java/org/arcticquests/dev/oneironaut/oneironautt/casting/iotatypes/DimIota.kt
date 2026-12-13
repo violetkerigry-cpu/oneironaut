@@ -1,5 +1,6 @@
 package org.arcticquests.dev.oneironaut.oneironautt.casting.iotatypes
 
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import com.mojang.serialization.Codec
@@ -30,7 +31,7 @@ class DimIota(val dim: String) : Iota({ TYPE }) {
     constructor(world: ServerLevel) : this(world.dimension().location().toString())
     constructor(worldRegistryKey: ResourceKey<Level>) : this(worldRegistryKey.location().toString())
 
-    override fun isTruthy() = true
+    override fun isTruthy(env: CastingEnvironment?) = true
 
     override fun toleratesOther(that: Iota): Boolean {
         if (that.type === this.type.get() && that is DimIota) {

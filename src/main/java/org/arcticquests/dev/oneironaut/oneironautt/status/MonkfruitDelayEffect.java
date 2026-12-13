@@ -86,7 +86,7 @@ public class MonkfruitDelayEffect extends MobEffect {
                     WanderingWisp wisp = new WanderingWisp(world, spawnPos);
                     wisp.setPigment(new FrozenPigment(
                             new ItemStack(CollectionsKt.elementAt(HexItems.DYE_PIGMENTS.values(),
-                                    world.random.nextInt(HexItems.DYE_PIGMENTS.size()))),
+                                    world.random.nextInt(HexItems.DYE_PIGMENTS.size())).get()),
                             Util.NIL_UUID
                     ));
                     world.addFreshEntity(wisp);

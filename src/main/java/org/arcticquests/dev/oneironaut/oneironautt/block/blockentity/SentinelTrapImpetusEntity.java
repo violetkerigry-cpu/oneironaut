@@ -192,13 +192,13 @@ public class SentinelTrapImpetusEntity extends BlockEntityAbstractImpetus {
 
             
             this.executionState.currentImage = oldImage.copy(
-                    CollectionsKt.listOf(new EntityIota(this.getTargetPlayer())), 
-                    oldImage.getParenCount(),                                      
-                    oldImage.getParenthesized(),                                   
-                    oldImage.getEscapeNext(),                                      
-                    oldImage.getSimulateNext(),                                    
-                    oldImage.getOpsConsumed(),                                     
-                    oldImage.getUserData()                                         
+                    at.petrak.hexcasting.api.utils.TreeList.from(CollectionsKt.listOf(new EntityIota(this.getTargetPlayer()))),
+                    oldImage.getParenCount(),
+                    oldImage.getParenthesized(),
+                    oldImage.getEscapeNext(),
+                    oldImage.getSimulateNext(),
+                    oldImage.getOpsConsumed(),
+                    oldImage.getComponents()
             );
             this.executionState.save();
         }

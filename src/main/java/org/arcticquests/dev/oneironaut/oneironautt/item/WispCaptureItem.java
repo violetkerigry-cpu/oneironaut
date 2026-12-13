@@ -62,6 +62,7 @@ public class WispCaptureItem extends ItemMediaHolder {
 
     public static String WISP_DATA_TAG = "contained_wisp";
     public static String WISP_TYPE_TAG = "wisp_type";
+    public static final String TAG_MAX_MEDIA = "hexcasting:max_media";
     private static final int COOLDOWN = 20;
     private static final boolean debugMessages = false;
 
@@ -140,7 +141,7 @@ public class WispCaptureItem extends ItemMediaHolder {
         Level world = context.getLevel();
         Player user = context.getPlayer();
         boolean sneaking = user != null && user.isShiftKeyDown();
-        if (this.hasWisp(stack, world) && nbt.contains(ItemMediaHolder.TAG_MEDIA) && !sneaking) {
+        if (this.hasWisp(stack, world) && (this.getMedia(stack) > 0 || nbt.contains(TAG_MAX_MEDIA)) && !sneaking) {
             if (user != null) {
                 user.getCooldowns().addCooldown(this, COOLDOWN);
                 BlockPos spawnPos = context.getClickedPos().offset(context.getClickedFace().getNormal());
@@ -164,7 +165,7 @@ public class WispCaptureItem extends ItemMediaHolder {
                 CompoundTag wispData = wisp.saveWithoutId(new CompoundTag());
 
                 updateCustomData(stack, tag -> {
-                    NBTHelper.putCompound(tag, WISP_DATA_TAG, wispData);
+                    tag.put(WISP_DATA_TAG, wispData);
                     if (wisp instanceof TickingWisp) {
                         tag.putString(WISP_TYPE_TAG, "ticking");
                     } else if (wisp instanceof ProjectileWisp) {
@@ -176,10 +177,10 @@ public class WispCaptureItem extends ItemMediaHolder {
                 Oneironaut.boolLogger("Captured wisp for " + cost / MediaConstants.DUST_UNIT + " dust", debugMessages);
                 IXplatAbstractions.INSTANCE.sendPacketNear(user.getEyePosition(), 128.0, (ServerLevel) world,
                         new MsgParticleLines(CollectionsKt.listOf(user.getEyePosition(), ((Entity) wisp).position().add(0.0, 0.05, 0.0)), wisp.pigment()));
-                world.playSeededSound(null, user, Holder.direct(HexSounds.CAST_HERMES), SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
+                world.playSeededSound(null, user, HexSounds.CAST_HERMES, SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
                 return true;
             } else {
-                world.playSeededSound(null, user, Holder.direct(HexSounds.CAST_FAILURE), SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
+                world.playSeededSound(null, user, HexSounds.CAST_FAILURE, SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
             }
         }
         return false;
@@ -204,8 +205,8 @@ public class WispCaptureItem extends ItemMediaHolder {
                     posList.add(DoubleTag.valueOf(spawnPos.x));
                     posList.add(DoubleTag.valueOf(spawnPos.y));
                     posList.add(DoubleTag.valueOf(spawnPos.z));
-                    NBTHelper.putList(storedNbt, "Pos", posList);
-                    serverWorld.playSeededSound(null, user, Holder.direct(HexSounds.CAST_HERMES),
+                    storedNbt.put("Pos", posList);
+                    serverWorld.playSeededSound(null, user, HexSounds.CAST_HERMES,
                             SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
                     if (wisp instanceof ProjectileWisp) {
                         Vec3 direction = user.getLookAngle();
@@ -213,7 +214,7 @@ public class WispCaptureItem extends ItemMediaHolder {
                         motionList.add(DoubleTag.valueOf(direction.x));
                         motionList.add(DoubleTag.valueOf(direction.y));
                         motionList.add(DoubleTag.valueOf(direction.z));
-                        NBTHelper.putList(storedNbt, "Motion", motionList);
+                        storedNbt.put("Motion", motionList);
                     }
                     wisp.load(storedNbt);
                 }
@@ -228,7 +229,7 @@ public class WispCaptureItem extends ItemMediaHolder {
         } else {
             Oneironaut.boolLogger("Insufficient media to release wisp", debugMessages);
             if (!world.isClientSide && world instanceof ServerLevel serverWorld) {
-                serverWorld.playSeededSound(null, user, Holder.direct(HexSounds.CAST_FAILURE),
+                serverWorld.playSeededSound(null, user, HexSounds.CAST_FAILURE,
                         SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
             }
         }
@@ -243,7 +244,7 @@ public class WispCaptureItem extends ItemMediaHolder {
         if (user != null) {
             Level world = user.level();
             if (!world.isClientSide && world instanceof ServerLevel serverWorld) {
-                world.playSeededSound(null, user, Holder.direct(HexSounds.ABACUS_SHAKE), SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
+                world.playSeededSound(null, user, HexSounds.ABACUS_SHAKE, SoundSource.PLAYERS, 1f, 1f, world.random.nextLong());
                 IXplatAbstractions.INSTANCE.sendPacketNear(user.getEyePosition(), 128.0, serverWorld, new MsgCastParticleS2C(
                         ParticleSpray.burst(user.position().add(0.0, 0.125, 0.0), 1.0, 64), colorizer));
             }

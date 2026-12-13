@@ -45,7 +45,7 @@ public class HoverElevatorBlockEntity extends BlockEntity {
     public static final Map<LivingEntity, Integer> CLIENT_HOVER_MAP = new HashMap<>();
     private static Pair<Long, Boolean> LAST_CALL;// = new Pair<>(0L, null);
     private static final DirectionProperty FACING = HoverElevatorBlock.FACING;
-    public static final int color = new FrozenPigment(HexItems.DYE_PIGMENTS.get(DyeColor.PURPLE).getDefaultInstance(), Util.NIL_UUID).getColorProvider().getColor(0f, Vec3.ZERO);
+    public static final int color = new FrozenPigment(HexItems.DYE_PIGMENTS.get(DyeColor.PURPLE).get().getDefaultInstance(), Util.NIL_UUID).getColorProvider().getColor(0f, Vec3.ZERO);
 
     private AABB pairCuboid = null;
     private int level = 0;

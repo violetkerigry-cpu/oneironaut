@@ -4,6 +4,7 @@ import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.GarbageIota
 import at.petrak.hexcasting.api.casting.iota.Iota
+import at.petrak.hexcasting.api.utils.TreeList
 import at.petrak.hexcasting.api.casting.mishaps.Mishap
 import at.petrak.hexcasting.api.pigment.FrozenPigment
 import net.minecraft.world.item.enchantment.Enchantment
@@ -21,11 +22,12 @@ class MishapMissingEnchant(val stack: ItemStack, val enchant: Enchantment) : Mis
     override fun errorMessage(ctx: CastingEnvironment, errorCtx: Context): Component =
         error("oneironaut:missingenchant", stack.hoverName, enchant.description)
 
-    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: MutableList<Iota>) {
-        stack.add(GarbageIota())
+    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: TreeList<Iota>): TreeList<Iota> {
+        val newStack = stack.appended(GarbageIota())
         if (env.castingEntity != null && env.castingEntity is ServerPlayer){
             (env.castingEntity as ServerPlayer).setExperienceLevels(((env.castingEntity as ServerPlayer).experienceLevel - 3).coerceAtLeast(0))
         }
+            return newStack
     }
 
     companion object {

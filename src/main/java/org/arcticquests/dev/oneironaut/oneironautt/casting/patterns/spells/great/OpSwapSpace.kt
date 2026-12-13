@@ -44,22 +44,22 @@ class OpSwapSpace : SpellAction {
         originWorld.assertTeleportationAllowed()
         val originWorldKey = originWorld.dimension()
         val originWorldCuboid = args.getList(0, argc)
-        if (originWorldCuboid.size() != 2){
+        if (originWorldCuboid.size != 2){
             throw MishapInvalidIota(args[0], 2, Component.translatable("oneironaut.mishap.wrongsizelist"))
-        } else if ((originWorldCuboid.getAt(0).type != Vec3Iota.TYPE) || originWorldCuboid.getAt(1).type != Vec3Iota.TYPE){
+        } else if ((originWorldCuboid[0].type != Vec3Iota.TYPE) || originWorldCuboid[1].type != Vec3Iota.TYPE){
             throw MishapInvalidIota(args[0], 2, Component.translatable("oneironaut.mishap.twovectorsplease"))
         }
         val destWorldCuboid = args.getList(1, argc)
-        if (destWorldCuboid.size() != 2){
+        if (destWorldCuboid.size != 2){
             throw MishapInvalidIota(args[1], 1, Component.translatable("oneironaut.mishap.wrongsizelist"))
-        } else if ((destWorldCuboid.getAt(0).type != Vec3Iota.TYPE) || destWorldCuboid.getAt(1).type != Vec3Iota.TYPE){
+        } else if ((destWorldCuboid[0].type != Vec3Iota.TYPE) || destWorldCuboid[1].type != Vec3Iota.TYPE){
             throw MishapInvalidIota(args[1], 1, Component.translatable("oneironaut.mishap.twovectorsplease"))
         }
 
-        val originCuboidCorner1 = BlockPos((originWorldCuboid.getAt(0) as Vec3Iota).vec3.toVec3i())
-        val originCuboidCorner2 = BlockPos((originWorldCuboid.getAt(1) as Vec3Iota).vec3.toVec3i())
-        val destCuboidCorner1 = BlockPos((destWorldCuboid.getAt(0) as Vec3Iota).vec3.toVec3i())
-        val destCuboidCorner2 = BlockPos((destWorldCuboid.getAt(1) as Vec3Iota).vec3.toVec3i())
+        val originCuboidCorner1 = BlockPos((originWorldCuboid[0] as Vec3Iota).vec3.toVec3i())
+        val originCuboidCorner2 = BlockPos((originWorldCuboid[1] as Vec3Iota).vec3.toVec3i())
+        val destCuboidCorner1 = BlockPos((destWorldCuboid[0] as Vec3Iota).vec3.toVec3i())
+        val destCuboidCorner2 = BlockPos((destWorldCuboid[1] as Vec3Iota).vec3.toVec3i())
         val originBox = AABB(
             originCuboidCorner1.x.toDouble(), originCuboidCorner1.y.toDouble(), originCuboidCorner1.z.toDouble(),
             originCuboidCorner2.x.toDouble(), originCuboidCorner2.y.toDouble(), originCuboidCorner2.z.toDouble()
@@ -195,8 +195,8 @@ class OpSwapSpace : SpellAction {
                         originBE = originDim.getBlockEntity(originDimPos)
                         destBE = destDim.getBlockEntity(destDimPos)
                         var newBE : BlockEntity?
-                        val breakingAllowed = IXplatAbstractions.INSTANCE.isBreakingAllowed(originDim, originDimPos, originPointState, env.caster) &&
-                                IXplatAbstractions.INSTANCE.isBreakingAllowed(destDim, destDimPos, destPointState, env.caster)
+                        val breakingAllowed = IXplatAbstractions.INSTANCE.isBreakingAllowed(originDim, originDimPos, originPointState, env.castingEntity as? net.minecraft.server.level.ServerPlayer) &&
+                                IXplatAbstractions.INSTANCE.isBreakingAllowed(destDim, destDimPos, destPointState, env.castingEntity as? net.minecraft.server.level.ServerPlayer)
                         if (!((originPointState!!.block.defaultDestroyTime() == -1f || destPointState!!.block.defaultDestroyTime() == -1f)
                                     || ((originPointState.hasBlockEntity() || destPointState.hasBlockEntity()) && !OneironautConfig.server.swapSwapsBEs)
                                     || !breakingAllowed)){

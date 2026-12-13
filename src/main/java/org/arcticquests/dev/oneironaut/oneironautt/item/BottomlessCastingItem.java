@@ -79,25 +79,7 @@ public class BottomlessCastingItem extends ItemPackagedHex {
 
     @Override
     public void writeHex(ItemStack stack, List<Iota> program, @Nullable FrozenPigment pigment, long media) {
-        ListTag patsTag = new ListTag();
-        for (Iota pat : program) {
-            IotaType.TYPED_CODEC.encodeStart(NbtOps.INSTANCE, pat)
-                    .result()
-                    .ifPresent(patsTag::add);
-        }
-
-        net.minecraft.world.item.component.CustomData.update(
-                net.minecraft.core.component.DataComponents.CUSTOM_DATA,
-                stack,
-                tag -> {
-                    NBTHelper.putList(tag, TAG_PROGRAM, patsTag);
-                    if (pigment != null) {
-                        FrozenPigment.CODEC.encodeStart(NbtOps.INSTANCE, pigment)
-                                .result()
-                                .ifPresent(pTag -> NBTHelper.putCompound(tag, TAG_PIGMENT, (CompoundTag) pTag));
-                    }
-                }
-        );
+        super.writeHex(stack, program, pigment, media);
     }
 
     public int cooldown() {

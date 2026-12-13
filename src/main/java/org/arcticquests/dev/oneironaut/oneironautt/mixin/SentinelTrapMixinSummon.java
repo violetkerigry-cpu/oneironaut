@@ -10,6 +10,7 @@ import net.minecraft.world.phys.Vec3;
 import org.arcticquests.dev.oneironaut.oneironautt.block.blockentity.SentinelTrapImpetusEntity;
 import org.arcticquests.dev.oneironaut.oneironautt.registry.OneironautBlockRegistry;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,6 +25,9 @@ import java.util.Map;
 @Mixin(targets = "at.petrak.hexcasting.common.casting.actions.spells.sentinel.OpCreateSentinel$Spell")
 public abstract class SentinelTrapMixinSummon {
 
+    @Shadow
+    private Vec3 target;
+
     @Unique
     private final Map<ResourceKey<Level>, Map<BlockPos, Vec3>> oneironaut$trapMap = SentinelTrapImpetusEntity.trapLocationMap;
 
@@ -33,9 +37,7 @@ public abstract class SentinelTrapMixinSummon {
             return;
         }
 
-        // Получаем target через каст к Kotlin data-классу/геттеру
-        OpCreateSentinel.Spell self = (OpCreateSentinel.Spell) (Object) this;
-        Vec3 target = self.getTarget();
+        Vec3 target = this.target;
 
         Level world = env.getWorld();
         ResourceKey<Level> worldKey = world.dimension();

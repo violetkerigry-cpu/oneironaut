@@ -37,7 +37,7 @@ public class ReverbRodCastEnv extends PackagedItemCastEnv {
     @Override
     public void postExecution(CastResult result) {
         super.postExecution(result);
-        if (result.getSound().priority() >= HexEvalSounds.SPELL.priority()){
+        if (result.getSound().priority() >= HexEvalSounds.SPELL.get().priority()){
             this.sound = this.sound.greaterOf(result.getSound());
         }
     }

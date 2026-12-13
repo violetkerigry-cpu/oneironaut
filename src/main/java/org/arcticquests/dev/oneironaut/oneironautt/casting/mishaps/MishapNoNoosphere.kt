@@ -4,6 +4,7 @@ import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.iota.GarbageIota
 import at.petrak.hexcasting.api.casting.iota.Iota
+import at.petrak.hexcasting.api.utils.TreeList
 import at.petrak.hexcasting.api.casting.mishaps.Mishap
 import at.petrak.hexcasting.api.pigment.FrozenPigment
 import net.minecraft.network.chat.Component
@@ -21,9 +22,10 @@ class MishapNoNoosphere() : Mishap() {
         return error("oneironaut:nonoosphere")
     }
 
-    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: MutableList<Iota>) {
-        stack.add(GarbageIota())
+    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: TreeList<Iota>): TreeList<Iota> {
+        val newStack = stack.appended(GarbageIota())
         env.world.explode(null, env.mishapSprayPos().x, env.mishapSprayPos().y, env.mishapSprayPos().z, 0.25f, Level.ExplosionInteraction.NONE)
+            return newStack
     }
 
     companion object {

@@ -115,7 +115,7 @@ public class ReverberationRod extends ItemPackagedHex {
             var sound = ctx.getSound().sound();
             if (sound != null) {
                 var soundPos = sPlayer.position();
-                if (world.getGameTime() >= ctx.lastSoundTimestamp + 30 || ctx.getSound() == HexEvalSounds.MISHAP) {
+                if (world.getGameTime() >= ctx.lastSoundTimestamp + 30 || ctx.getSound() == HexEvalSounds.MISHAP.get()) {
                     sPlayer.level().playSound(null, soundPos.x, soundPos.y, soundPos.z, sound, SoundSource.PLAYERS, 1f, 1f);
                     ctx.updateLastSoundtimestamp();
                 } else {

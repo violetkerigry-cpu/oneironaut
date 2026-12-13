@@ -32,7 +32,7 @@ class OpResistDetection : SpellAction {
     private data class Spell(val target: LivingEntity, val duration : Int) : RenderedSpell {
         override fun cast(env: CastingEnvironment) {
             if (duration > 0){
-                target.addEffect(MobEffectInstance(OneironautMiscRegistry.DETECTION_RESISTANCE, duration), env.caster)
+                target.addEffect(MobEffectInstance(OneironautMiscRegistry.DETECTION_RESISTANCE, duration), env.castingEntity)
             }
         }
     }

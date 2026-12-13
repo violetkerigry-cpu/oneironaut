@@ -53,12 +53,12 @@ class OpDimTeleport : SpellAction {
         destination.assertTeleportationAllowed()
         if (!target.canChangeDimensions(origin, destination) || target.type.`is`(HexTags.Entities.CANNOT_TELEPORT))
             throw MishapImmuneEntity(target)
-        if (target.isAlwaysTicking && target != env.caster as LivingEntity && !OneironautConfig.server.planeShiftOtherPlayers){
+        if (target.isAlwaysTicking && target != env.castingEntity && !OneironautConfig.server.planeShiftOtherPlayers){
             throw MishapImmuneEntity(target)
         }
 
         var departure = false
-        if (target == env.caster){
+        if (target == env.castingEntity){
             val entry = DepartureEntry.getEntry(env, destination)
             if (entry != null){
                 //if (entry.isWithinCylinder(target.pos)){
@@ -104,7 +104,7 @@ class OpDimTeleport : SpellAction {
                 val playerTarget = target as ServerPlayer
                 isFlying = playerTarget.abilities.flying
                 flightSpell = IXplatAbstractions.INSTANCE.getFlight(playerTarget)
-                if (target == env.caster){
+                if (target == env.castingEntity){
                     DepartureEntry(env, origin)
                     /*val entry = DepartureEntry.getEntry(env, destination)
                     if (entry != null){
@@ -171,7 +171,7 @@ class OpDimTeleport : SpellAction {
             }
             val colorizer = env.pigment
             if (origin == destination){
-                env.caster!!.sendSystemMessage(Component.translatable("hexcasting.spell.oneironaut:dimteleport.samedim"));
+                env.castingEntity?.sendSystemMessage(Component.translatable("hexcasting.spell.oneironaut:dimteleport.samedim"));
             } else {
                 if (target is ServerPlayer){
                     val playerTarget = target as ServerPlayer
@@ -190,13 +190,13 @@ class OpDimTeleport : SpellAction {
                         playerTarget.addEffect(MobEffectInstance(MobEffects.BLINDNESS, 100))
                     }
                     if (floorNeeded && !isFlying){
-                        destination.setBlockAndUpdate((floorSpot), HexBlocks.CONJURED_BLOCK.defaultBlockState())
+                        destination.setBlockAndUpdate((floorSpot), HexBlocks.CONJURED_BLOCK.get().defaultBlockState())
                         BlockConjured.setColor(destination, floorSpot, colorizer)
                     }
                 } else {
                     ForgeTeleportUtil.teleport(target, destination, Vec3(x, y, z), target.deltaMovement, target.yRot, target.xRot)
                     if (floorNeeded && !isFlying){
-                        destination.setBlockAndUpdate((floorSpot), HexBlocks.CONJURED_BLOCK.defaultBlockState())
+                        destination.setBlockAndUpdate((floorSpot), HexBlocks.CONJURED_BLOCK.get().defaultBlockState())
                         BlockConjured.setColor(destination, floorSpot, colorizer)
                     }
                 }

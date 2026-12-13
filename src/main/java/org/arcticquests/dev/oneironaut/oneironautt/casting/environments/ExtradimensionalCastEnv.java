@@ -72,11 +72,6 @@ public class ExtradimensionalCastEnv extends PlayerBasedCastEnv {
     }
 
     @Override
-    public ServerPlayer getCaster() {
-        return parentEnv.getCaster();
-    }
-
-    @Override
     public boolean isVecInRangeEnvironment(Vec3 vec) {
         if (this.world == parentEnv.getWorld()){
             return parentEnv.isVecInRangeEnvironment(vec);

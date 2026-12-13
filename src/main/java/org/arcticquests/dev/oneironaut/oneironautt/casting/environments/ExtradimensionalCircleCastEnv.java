@@ -125,11 +125,6 @@ public class ExtradimensionalCircleCastEnv extends CircleCastEnv {
     }
 
     @Override
-    public ServerPlayer getCaster() {
-        return parentEnv.getCaster();
-    }
-
-    @Override
     public @Nullable BlockEntityAbstractImpetus getImpetus() {
         var entity = this.originalWorld.getBlockEntity(execState.impetusPos);
         if (entity instanceof BlockEntityAbstractImpetus)
@@ -189,8 +184,8 @@ public class ExtradimensionalCircleCastEnv extends CircleCastEnv {
 
     @Override
     public boolean hasEditPermissionsAtEnvironment(BlockPos pos){
-        if (this.getCaster() != null){
-            return this.getCaster().gameMode.getGameModeForPlayer() != GameType.ADVENTURE && this.world.mayInteract(this.getCaster(), pos);
+        if (this.getCastingEntity() instanceof ServerPlayer caster){
+            return caster.gameMode.getGameModeForPlayer() != GameType.ADVENTURE && this.world.mayInteract(caster, pos);
         } else {
             return true;
         }

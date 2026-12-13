@@ -477,7 +477,7 @@ fun colorToClosestPigment(color: Vec3): FrozenPigment {
             dye = checked
         }
     }
-    return FrozenPigment(HexItems.DYE_PIGMENTS[dye]!!.defaultInstance, Util.NIL_UUID)
+    return FrozenPigment(HexItems.DYE_PIGMENTS[dye]!!.get().defaultInstance, Util.NIL_UUID)
 }
 
 fun Vec3.scaleBetweenDimensions(origin: Level, destination: Level): Vec3 {

@@ -21,7 +21,7 @@ import java.util.UUID
 
 class SoulprintIota(val entityUuid: UUID, val entityName: String) : Iota({ TYPE }), IdeaKeyable {
 
-    override fun isTruthy() = true
+    override fun isTruthy(env: CastingEnvironment?) = true
 
     override fun toleratesOther(that: Iota): Boolean {
         if (that.type === this.type.get() && that is SoulprintIota) {
@@ -39,7 +39,7 @@ class SoulprintIota(val entityUuid: UUID, val entityName: String) : Iota({ TYPE 
 
     override fun display(): Component {
         val original = Component.translatable("hexcasting.iota.oneironaut:uuid.label", entityName)
-        val soulglimmerStack = HexItems.UUID_PIGMENT.defaultInstance
+        val soulglimmerStack = HexItems.UUID_PIGMENT.get().defaultInstance
         val soulglimmerColor = FrozenPigment(soulglimmerStack, entityUuid)
         val coloredStyle = original.style.withColor(
             IXplatAbstractions.INSTANCE.getColorProvider(soulglimmerColor).getColor(

@@ -4,6 +4,8 @@ import at.petrak.hexcasting.api.mod.HexTags;
 import at.petrak.hexcasting.api.pigment.FrozenPigment;
 import at.petrak.hexcasting.common.items.ItemStaff;
 import at.petrak.hexcasting.common.lib.HexItems;
+import at.petrak.hexcasting.common.lib.HexRegistries;
+import org.arcticquests.dev.oneironaut.oneironautt.block.ExtradimensionalBoundaryLocus;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -88,6 +90,7 @@ public class Oneironaut {
     private void registerIotaTypes(final RegisterEvent event) {
         OneironautIotaTypeRegistry.init(event);
         OneironautPatternRegistry.init(event);
+        event.register(HexRegistries.IMAGE_COMPONENT, ResourceLocation.fromNamespaceAndPath(MODID, "corners"), () -> ExtradimensionalBoundaryLocus.BOUNDARY_LOCI_COMPONENT);
     }
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
@@ -121,10 +124,10 @@ public class Oneironaut {
 
 
 
-            randomWispPigments.addAll(HexItems.DYE_PIGMENTS.values());
-            randomWispPigments.addAll(HexItems.PRIDE_PIGMENTS.values());
-            randomWispPigments.add(HexItems.DEFAULT_PIGMENT);
-            randomWispPigments.add(HexItems.UUID_PIGMENT);
+            HexItems.DYE_PIGMENTS.values().forEach(s -> randomWispPigments.add(s.get()));
+            HexItems.PRIDE_PIGMENTS.values().forEach(s -> randomWispPigments.add(s.get()));
+            randomWispPigments.add(HexItems.DEFAULT_PIGMENT.get());
+            randomWispPigments.add(HexItems.UUID_PIGMENT.get());
             randomWispPigments.add(OneironautItemRegistry.PIGMENT_NOOSPHERE.get());
             randomWispPigments.add(OneironautItemRegistry.PIGMENT_FLAME.get());
             OneironautCastEnvComponents.init();
@@ -182,7 +185,7 @@ public class Oneironaut {
             ItemStack heldStack = event.getItemStack();
             if (heldStack.is(OneironautTags.Items.datapackStaves) && !(heldStack.getItem() instanceof ItemStaff)) {
                 if (heldStack.is(HexTags.Items.STAVES)) {
-                    ItemStack fakeStaffStack = HexItems.STAFF_OAK.getDefaultInstance();
+                    ItemStack fakeStaffStack = HexItems.STAFF_OAK.get().getDefaultInstance();
                     fakeStaffStack.use(event.getLevel(), event.getEntity(), event.getHand());
                     event.getEntity().swing(event.getHand());
                 } else {

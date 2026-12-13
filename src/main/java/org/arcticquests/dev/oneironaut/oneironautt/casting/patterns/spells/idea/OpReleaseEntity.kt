@@ -36,7 +36,7 @@ class OpReleaseEntity : ConstMediaAction {
             } else {
                 out.setPigment(
                     FrozenPigment(
-                        HexItems.DYE_PIGMENTS[DyeColor.values().random()]!!.defaultInstance,
+                        HexItems.DYE_PIGMENTS[DyeColor.values().random()]!!.get().defaultInstance,
                         Util.NIL_UUID
                     )
                 )
